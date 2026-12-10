@@ -1,0 +1,10 @@
+let ran=["hello",121,24,true,undefined,"world"]
+console.log("Newly added via push"+ran.push("good","new"))
+console.log("deleted via pop"+ran.pop())
+console.log("Removes at start via shift"+ran.shift())
+console.log("Adds at start"+ran.unshift("news",12))
+console.log("find whether it has 121 via includes"+ran.includes(121))
+console.log("find the index of good "+ran.indexOf("good"))
+console.log("join function: "+ran.join())
+console.log("Reverse: "+ran.reverse())
+console.log("Sort :"+ran.sort())
