@@ -1,37 +1,32 @@
 import {chromium, test, webkit} from "@playwright/test"
 
-test('Launch browser',async () => {
+ test('launch browser using msedge browser ',async () => {
 
- let browser=await chromium.launch({headless:false,channel:"msedge"})
+const browser1 =await chromium.launch({headless:false,channel:'msedge'}) //edge and chrome as built on top of chromium 
+const context1=await browser1.newContext()
+const page1=await context1.newPage()
+await page1.goto('https://www.redbus.in/')
+await page1.waitForTimeout(9000)
+const pageTitle1=await page1.title()
+console.log(pageTitle1);
+const pageurl1=page1.url()
+console.log(pageurl1);
+await browser1.close();
+ });
 
- let context=await browser.newContext()
+ //-------------
+test('launch browser using webkit browser ',async () => {
+ const browser =await webkit.launch({headless:false}) //edge and chrome as built on top of chromium 
+ const context=await browser.newContext()
+ const page=await context.newPage()
+await page.goto('https://www.Flipkart.com/')
+await page.waitForTimeout(9000)
+const pageTitle=await page.title()
+console.log(pageTitle);
 
- let page=await context.newPage()
+//print the url of page
+const pageurl=page.url()
+ console.log(pageurl);
+ await browser.close();
+});
 
- await page.goto('https://www.redbus.in/')
- 
- console.log("Page title"+page.title())
- await page.waitForTimeout(3000)
-
- console.log("Page URL "+page.url())
-  
-})
-async () => {
-
- let webkitbrowser=await webkit.launch({headless:false,channel:"Webkit"})
-
- let wbcontext=await webkitbrowser.newContext()
-
- let page=await wbcontext.newPage()
-
- await page.goto('https://www.flipkart.com/')
-  //console.log("Page title"+page.title())
-  const edgetitle= await page.title()
-  console.log("Page title"+ edgetitle)
-
- await page.waitForTimeout(3000)
-
-
- console.log("Page URL "+page.url())
-  
-};
